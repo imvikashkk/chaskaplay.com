@@ -50,12 +50,22 @@ export function SiteFooter() {
             A product of
             <span className="h-px w-10 bg-gradient-to-l from-transparent to-white/30" />
           </div>
-          <a href="https://zenzworld.com" target="_blank" rel="noopener noreferrer" className="group mt-3 flex flex-col items-center">
-            <span className="text-2xl font-semibold tracking-wide text-white transition group-hover:text-[var(--brand-3)]">Zenz World</span>
-            <span className="mt-1 text-sm text-white/50 underline-offset-4 transition group-hover:text-white/80 group-hover:underline">
-              zenzworld.com
-            </span>
-          </a>
+          <div className="mt-3 flex items-start justify-center gap-5 sm:gap-7">
+            {[
+              { name: "Zenz World", domain: "zenzworld.com" },
+              { name: "Kaama OTT", domain: "kaamaott.com" },
+            ].map((c, i) => (
+              <div key={c.domain} className="flex items-start gap-5 sm:gap-7">
+                {i > 0 && <span className="brand-text text-2xl font-semibold leading-none">&amp;</span>}
+                <a href={`https://${c.domain}`} target="_blank" rel="noopener noreferrer" className="group flex flex-col items-center">
+                  <span className="text-2xl font-semibold leading-none tracking-wide text-white transition group-hover:text-[var(--brand-3)]">{c.name}</span>
+                  <span className="mt-2 text-sm text-white/50 underline-offset-4 transition group-hover:text-white/80 group-hover:underline">
+                    {c.domain}
+                  </span>
+                </a>
+              </div>
+            ))}
+          </div>
 
           <p className="mt-10 text-xs text-white/30">© 2026 Chaska Play. All rights reserved.</p>
         </div>
